@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="AREFIN CO. helps small businesses build a stronger online presence with modern websites, practical automations, and thoughtful branding.">
+  <meta property="og:title" content="AREFIN CO. | Digital experiences for growing businesses">
+  <meta property="og:description" content="Modern websites, practical automations, and thoughtful branding for small businesses.">
+  <meta property="og:type" content="website">
+  <title>AREFIN CO. | Digital experiences for growing businesses</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #0e1626;
+      --surface-2: #121e32;
+      --text: #f4f7fc;
+      --muted: #a4afc2;
+      --line: rgba(190, 207, 235, .14);
+      --blue: #69a7ff;
+      --blue-2: #9bc4ff;
+      --white: #fff;
+      --max: 1160px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background:
+        radial-gradient(ellipse at 80% 0%, rgba(45, 103, 190, .16), transparent 34%),
+        radial-gradient(ellipse at 0% 42%, rgba(35, 76, 140, .10), transparent 30%),
+        var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(8,13,24,.78); border-bottom: 1px solid var(--line); }
+    nav { height: 78px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 800; letter-spacing: .13em; }
+    .brand-mark { width: 30px; height: 30px; border: 1.5px solid var(--blue); border-radius: 9px; display: grid; place-items: center; color: var(--blue-2); font-size: 13px; letter-spacing: 0; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 12px 19px; font-size: 13px; font-weight: 700; transition: .2s ease; }
+    .nav-cta, .btn-primary { color: #07101e; background: var(--blue-2); border: 1px solid var(--blue-2); }
+    .nav-cta:hover, .btn-primary:hover { background: white; transform: translateY(-2px); }
+    .menu-btn { display: none; background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; }
+    .hero { padding: 112px 0 100px; position: relative; overflow: hidden; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue-2); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 24px; height: 1px; background: var(--blue); }
+    h1 { max-width: 850px; margin: 24px 0 22px; font-size: clamp(48px, 7.6vw, 88px); line-height: .99; letter-spacing: -.065em; font-weight: 750; }
+    h1 span { color: var(--blue-2); }
+    .hero-copy { max-width: 610px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .btn-secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .btn-secondary:hover { border-color: rgba(155,196,255,.55); background: rgba(105,167,255,.08); }
+    .hero-note { margin-top: 48px; display: flex; gap: 12px; align-items: center; color: #8492a9; font-size: 12px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #78d6a5; box-shadow: 0 0 14px rgba(120,214,165,.7); }
+    .hero-orbit { position: absolute; width: 420px; height: 420px; border: 1px solid rgba(105,167,255,.13); border-radius: 50%; right: -95px; top: 80px; pointer-events: none; }
+    .hero-orbit:before, .hero-orbit:after { content: ""; position: absolute; border: 1px solid rgba(105,167,255,.12); border-radius: 50%; inset: 48px; }
+    .hero-orbit:after { inset: 105px; background: radial-gradient(circle, rgba(105,167,255,.13), transparent 70%); }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 36px; }
+    .kicker { color: var(--blue-2); text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 800; }
+    h2 { font-size: clamp(32px, 4.4vw, 49px); line-height: 1.08; letter-spacing: -.045em; margin: 10px 0 0; }
+    .section-intro { color: var(--muted); max-width: 390px; font-size: 14px; margin: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .service-card, .project-card, .step, .contact-panel { background: linear-gradient(145deg, rgba(18,30,50,.92), rgba(12,20,34,.92)); border: 1px solid var(--line); border-radius: var(--radius); }
+    .service-card { padding: 27px; min-height: 255px; }
+    .icon-box { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(105,167,255,.3); color: var(--blue-2); border-radius: 13px; background: rgba(105,167,255,.08); font-size: 17px; }
+    h3 { margin: 23px 0 9px; font-size: 19px; letter-spacing: -.025em; }
+    .service-card p, .project-card p, .step p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+    .tag { color: #b9c9e2; border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; font-size: 10px; }
+    .feature-band { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: center; padding: 36px; border: 1px solid rgba(105,167,255,.22); border-radius: 26px; background: linear-gradient(120deg, rgba(39,83,146,.22), rgba(15,24,40,.9)); }
+    .feature-band h2 { max-width: 600px; }
+    .feature-band p { color: var(--muted); font-size: 14px; max-width: 580px; }
+    .feature-side { border-left: 1px solid var(--line); padding-left: 28px; }
+    .feature-side strong { display: block; font-size: 13px; margin-bottom: 6px; }
+    .feature-side span { color: var(--muted); font-size: 12px; }
+    .project-card { padding: 25px; display: flex; flex-direction: column; min-height: 245px; }
+    .project-type { color: var(--blue-2); font-size: 10px; text-transform: uppercase; letter-spacing: .13em; font-weight: 800; }
+    .project-card h3 { margin-top: 16px; }
+    .project-card .tag-row { margin-top: auto; padding-top: 20px; }
+    .project-disclaimer { margin-top: 17px; color: #8795aa; font-size: 11px; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; counter-reset: steps; }
+    .step { padding: 25px; counter-increment: steps; }
+    .step-number { color: var(--blue-2); font-size: 11px; letter-spacing: .12em; font-weight: 800; }
+    .step h3 { margin-top: 18px; }
+    .contact-panel { padding: clamp(26px, 5vw, 54px); display: grid; grid-template-columns: 1fr .8fr; gap: 40px; align-items: center; }
+    .contact-panel p { color: var(--muted); max-width: 500px; font-size: 14px; }
+    .contact-actions { display: flex; flex-direction: column; gap: 10px; }
+    .contact-actions .btn { width: 100%; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 34px; color: #8492a9; font-size: 11px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { color: var(--text); font-weight: 800; letter-spacing: .12em; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 800px) {
+      .hero { padding: 86px 0 76px; }
+      .hero-orbit { right: -260px; opacity: .6; }
+      .grid-3, .steps { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 15px; }
+      .feature-band, .contact-panel { grid-template-columns: 1fr; }
+      .feature-side { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+      section { padding: 65px 0; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      nav { height: 68px; }
+      .menu-btn { display: inline-flex; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: #0b1322; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      h1 { font-size: clamp(46px, 13vw, 66px); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .hero-note { margin-top: 32px; }
+      .feature-band { padding: 25px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="AREFIN CO. home"><span class="brand-mark">A.</span><span>AREFIN CO.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a><a href="#work">Selected work</a><a href="#process">Process</a><a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Start a project <span>↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
+  </div>
+
+  <main id="top">
+    <header class="hero">
+      <div class="hero-orbit"></div>
+      <div class="wrap">
+        <div class="eyebrow">Independent digital studio</div>
+        <h1>Make your business<br>look <span>ready for more.</span></h1>
+        <p class="hero-copy">AREFIN CO. helps small businesses build a stronger online presence with modern websites, practical automations, and clear brand experiences.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Get a free demo <span>↗</span></a>
+          <a class="btn btn-secondary" href="#services">Explore services <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="status-dot"></span> Thoughtful digital solutions, built around your business.</div>
+      </div>
+    </header>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">What I can help with</div><h2>Simple tools. Better<br>business experiences.</h2></div>
+          <p class="section-intro">No unnecessary complexity. Just useful digital foundations that help customers understand your business and take the next step.</p>
+        </div>
+        <div class="grid-3">
+          <article class="service-card reveal">
+            <div class="icon-box">⌘</div><h3>Website Design</h3>
+            <p>Clean, mobile-friendly websites that present your products or services and make it easy for customers to contact you.</p>
+            <div class="tag-row"><span class="tag">Business websites</span><span class="tag">Landing pages</span><span class="tag">WhatsApp enquiry</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="icon-box">↗</div><h3>Business Automation</h3>
+            <p>Practical workflow ideas that reduce repetitive tasks and make everyday customer communication more organized.</p>
+            <div class="tag-row"><span class="tag">Lead capture</span><span class="tag">Workflow setup</span><span class="tag">Process improvement</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="icon-box">✳</div><h3>Brand & Visual Design</h3>
+            <p>Consistent visual assets that help a small business look more recognizable across its online touchpoints.</p>
+            <div class="tag-row"><span class="tag">Brand identity</span><span class="tag">Social visuals</span><span class="tag">Design systems</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="feature-band reveal">
+          <div>
+            <div class="kicker">Start with clarity</div>
+            <h2>Not sure what your business needs yet?</h2>
+            <p>Let's start with a free demo concept. You can review the direction before deciding whether to move forward. No pressure and no commitment to buy.</p>
+            <a class="btn btn-primary" href="#contact">Request a free demo <span>↗</span></a>
+          </div>
+          <div class="feature-side">
+            <strong>Built for real small-business needs</strong>
+            <span>From cake shops and salons to local services and growing online brands, the first step is understanding what your customers need to see and do.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Selected experiments</div><h2>Ideas turned into<br>digital projects.</h2></div>
+          <p class="section-intro">A few personal concepts and learning projects that show the kinds of problems I enjoy exploring.</p>
+        </div>
+        <div class="grid-3">
+          <article class="project-card reveal">
+            <div class="project-type">Personal concept · Entertainment</div>
+            <h3>K-drama Discovery App</h3>
+            <p>A concept for making it easier to explore and discover Korean dramas through a focused browsing experience.</p>
+            <div class="tag-row"><span class="tag">Product thinking</span><span class="tag">UI concept</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-type">Learning project · Finance</div>
+            <h3>Paper-trading Bot</h3>
+            <p>An experimental project exploring automated trading workflows in a simulated environment, without representing real trading performance.</p>
+            <div class="tag-row"><span class="tag">Automation</span><span class="tag">Experiment</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-type">Service concept · Career</div>
+            <h3>CV Support Service</h3>
+            <p>A concept for helping job seekers present their experience more clearly through structured, readable CV layouts.</p>
+            <div class="tag-row"><span class="tag">Document design</span><span class="tag">User-focused</span></div>
+          </article>
+        </div>
+        <p class="project-disclaimer">These are personal concepts or learning projects, not presented as paid client case studies.</p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">How it works</div><h2>A clear process,<br>from first chat to launch.</h2></div>
+          <p class="section-intro">You stay in control at every stage. Scope, timeline, and any costs are discussed before work begins.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-number">01 / DISCOVER</div><h3>Understand the need</h3><p>We discuss your business, customers, goals, and what is not working today.</p></article>
+          <article class="step reveal"><div class="step-number">02 / DEMO</div><h3>Review a direction</h3><p>I prepare a small demo concept so you can see the approach before making a commitment.</p></article>
+          <article class="step reveal"><div class="step-number">03 / BUILD</div><h3>Refine and deliver</h3><p>If you approve the scope, we agree on the details and move into the build.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div>
+            <div class="kicker">Have a project in mind?</div>
+            <h2>Let's make your next digital step count.</h2>
+            <p>Tell me a little about your business and what you want to improve. We can start with a conversation and explore a free demo.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" id="whatsappLink" href="#contact">Chat on WhatsApp <span>↗</span></a>
+            <a class="btn btn-secondary" id="emailLink" href="#contact">Send an email <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">AREFIN CO.</div><div>Independent digital studio</div></div>
+      <div>© <span id="year"></span> AREFIN CO. All rights reserved.</div>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // IMPORTANT: Replace these two values with your real contact details before publishing.
+    const CONTACT_WHATSAPP = "8801910550907"; // Country code + number, digits only. Example format: 8801XXXXXXXXX
+    const CONTACT_EMAIL = "co.arefin@gmail.com";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const whatsappLink = document.getElementById("whatsappLink");
+    const emailLink = document.getElementById("emailLink");
+    if (/^880\d{10}$/.test(CONTACT_WHATSAPP)) {
+      whatsappLink.href = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent("Hi AREFIN CO., I'd like to discuss a project and a free demo.")}`;
+    } else {
+      whatsappLink.addEventListener("click", event => {
+        event.preventDefault();
+        alert("Please add your WhatsApp number in index.html before publishing.");
+      });
+    }
+    if (CONTACT_EMAIL !== "YOUR_EMAIL@example.com" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT_EMAIL)) {
+      emailLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Project enquiry | AREFIN CO.")}`;
+    } else {
+      emailLink.addEventListener("click", event => {
+        event.preventDefault();
+        alert("Please add your email address in index.html before publishing.");
+      });
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
